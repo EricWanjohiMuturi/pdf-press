@@ -22,7 +22,7 @@ def compress_with_pypdf(input_path: str, output_path: str) -> None:
         page.compress_content_streams()
         writer.add_page(page)
 
-    writer.compress_identical_objects(remove_identicals=True, remove_orphans=True)
+    writer.compress_identical_objects()
 
     with open(output_path, "wb") as f:
         writer.write(f)
